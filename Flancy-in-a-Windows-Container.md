@@ -1,5 +1,5 @@
 # Flancy in a Windows Container - Step by Step Guide
-This article was tested with Windows Server 2016 CTP 3
+This article was tested with Windows Server 2016 CTP 4
 
 ## Part I - Prepare the container host
 Install a Windows Server 2016 into a hyper-v guest or on bare metal.  Ensure that it has network connectivity and is joined to a domain.  Once this is completed, perform the following steps:
@@ -31,7 +31,8 @@ Virtual Switch NAT
 ## Part II - Create a container and shell into it
 Run the following to create a container and shell into it as admin:
 ```powershell
-$container = New-Container -Name "FlancyContainer" -ContainerImage WindowsServerCore -SwitchName "Virtual Switch"
+$img = Get-ContainerImage WindowsServerCore
+$container = New-Container -Name "FlancyContainer" -ContainerImage $img -SwitchName "Virtual Switch"
 $container |Start-Container
 Enter-PSSession -ContainerID $container.ContainerID -RunAsAdministrator
 ```
