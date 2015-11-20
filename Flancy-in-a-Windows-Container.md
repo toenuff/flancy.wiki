@@ -4,7 +4,7 @@ This article was tested with Windows Server 2016 CTP 3
 ## Part I - Prepare the container host
 Install a Windows Server 2016 into a hyper-v guest or on bare metal.  Ensure that it has network connectivity and is joined to a domain.  Once this is completed, perform the following steps:
 
-1. ```Add-WindowsFeature container```
+1. ```Add-WindowsFeature containers```
 1. ```Add-WindowsFeature routing```
 1. Run the container script from Microsoft found [here](https://aka.ms/SetupContainers)
 
